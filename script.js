@@ -1,69 +1,54 @@
-// Function to get weather for a given city name
-function getWeatherForCity() {
-  const cityInput = document.getElementById("city-input");
+const apiKey = "YOUR_API_KEY"; // replace with your API key
+
+const btn = document.getElementById("get-weather-btn");
+const cityInput = document.getElementById("city-input");
+
+const cityName = document.getElementById("city-name");
+const temp = document.getElementById("temp");
+const wind = document.getElementById("wind");
+const humidity = document.getElementById("humidity");
+const condition = document.getElementById("condition");
+const icon = document.getElementById("icon");
+
+const error = document.getElementById("error");
+const loading = document.getElementById("loading");
+const weatherBox = document.getElementById("weather-box");
+
+btn.addEventListener("click", getWeather);
+
+async function getWeather() {
   const city = cityInput.value.trim();
 
-  const messageElement = document.getElementById("message");
-  const cityNameElement = document.getElementById("city-name");
-  const tempElement = document.getElementById("temp");
-  const windElement = document.getElementById("wind");
-
-  // Clear previous messages
-  messageElement.textContent = "";
-  cityNameElement.textContent = "";
-  tempElement.textContent = "--";
-  windElement.textContent = "--";
-
-  if (city === "") {
-    messageElement.textContent = "Please enter a city name.";
+  if (!city) {
+    error.textContent = "Please enter a city name";
     return;
   }
 
-  // 1. Call Open-Meteo Geocoding API to get latitude & longitude
-  const geocodingUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
+  error.textContent = "";
+  loading.classList.remove("hidden");
+  weatherBox.classList.add("hidden");
 
-  fetch(geocodingUrl)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error("Geocoding request failed");
-      }
-      return response.json();
-    })
-    .then(geoData => {
-      if (!geoData.results || geoData.results.length === 0) {
-        throw new Error("City not found");
-      }
+  try {
+    const res = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
+    );
 
-      const location = geoData.results[0];
-      const latitude = location.latitude;
-      const longitude = location.longitude;
-      const resolvedName = `${location.name}, ${location.country}`;
+    if (!res.ok) throw new Error("City not found");
 
-      cityNameElement.textContent = resolvedName;
+    const data = await res.json();
 
-      // 2. Call Open-Meteo Weather API using the coordinates
-      const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+    cityName.textContent = data.name;
+    temp.textContent = data.main.temp;
+    wind.textContent = data.wind.speed;
+    humidity.textContent = data.main.humidity;
+    condition.textContent = data.weather[0].main;
 
-      return fetch(weatherUrl);
-    })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error("Weather request failed");
-      }
-      return response.json();
-    })
-    .then(weatherData => {
-      const current = weatherData.current_weather;
-      tempElement.textContent = current.temperature;
-      windElement.textContent = current.windspeed;
-    })
-    .catch(error => {
-      console.error("Error:", error);
-      messageElement.textContent = error.message;
-    });
+    icon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+
+    weatherBox.classList.remove("hidden");
+  } catch (err) {
+    error.textContent = err.message;
+  } finally {
+    loading.classList.add("hidden");
+  }
 }
-
-// Attach event listener to button
-document
-  .getElementById("get-weather-btn")
-  .addEventListener("click", getWeatherForCity);
