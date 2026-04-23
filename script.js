@@ -1,4 +1,4 @@
-const apiKey = "a5a218e96c538949ca601ed34e84bb09"; // replace with your API key
+const apiKey = "a5a218e96c538949ca601ed34e84bb09";// replace with your API key
 
 const btn = document.getElementById("get-weather-btn");
 const cityInput = document.getElementById("city-input");
@@ -33,7 +33,15 @@ async function getWeather() {
       `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
     );
 
-    if (!res.ok) throw new Error("City not found");
+    if (!res.ok) {
+  if (res.status === 404) {
+    throw new Error("City not found");
+  } else if (res.status === 401) {
+    throw new Error("Invalid API key");
+  } else {
+    throw new Error("Something went wrong");
+  }
+}
 
     const data = await res.json();
 
