@@ -1,20 +1,36 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>City Weather App</title>
-  </head>
-  <body>
-    <h1>Weather by City</h1>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-    <label for="city-input">Enter city name:</label>
-    <input type="text" id="city-input" placeholder="e.g. Delhi">
-    <button id="get-weather-btn">Get Weather</button>
+  <div class="container">
+    <div class="card">
+      <h1>🌦 Weather App</h1>
 
-    <h2 id="city-name"></h2>
-    <p><strong>Temperature:</strong> <span id="temp">--</span> °C</p>
-    <p><strong>Wind Speed:</strong> <span id="wind">--</span> km/h</p>
-    <p id="message" style="color:red;"></p>
+      <div class="search">
+        <input type="text" id="city-input" placeholder="Enter city name...">
+        <button id="get-weather-btn">Search</button>
+      </div>
 
-    <script src="script.js"></script>
-  </body>
+      <p id="loading" class="hidden">Loading...</p>
+      <p id="error" class="error"></p>
+
+      <div class="weather hidden" id="weather-box">
+        <h2 id="city-name"></h2>
+        <img id="icon" src="" alt="weather icon">
+
+        <p><strong>Temperature:</strong> <span id="temp"></span> °C</p>
+        <p><strong>Condition:</strong> <span id="condition"></span></p>
+        <p><strong>Humidity:</strong> <span id="humidity"></span> %</p>
+        <p><strong>Wind Speed:</strong> <span id="wind"></span> km/h</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
 </html>
