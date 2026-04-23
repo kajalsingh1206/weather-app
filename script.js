@@ -1,4 +1,4 @@
-const apiKey = "YOUR_API_KEY"; // replace with your API key
+const apiKey = "a5a218e96c538949ca601ed34e84bb09"; // replace with your API key
 
 const btn = document.getElementById("get-weather-btn");
 const cityInput = document.getElementById("city-input");
